@@ -2,87 +2,68 @@
 
 # Tech Trail
 
-**A small electronics store front end: product catalogue and shopping cart with React, Redux Toolkit and Tailwind CSS.**
+**A small electronics store: a product catalogue and a cart that survives a reload.**
 
-![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=black)
-![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-1.9-764ABC?logo=redux&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-6-CA4245?logo=reactrouter&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3-06B6D4?logo=tailwindcss&logoColor=white)
-![Create React App](https://img.shields.io/badge/Create_React_App-5-09D3AC?logo=createreactapp&logoColor=white)
+A single-page shop for cameras, TVs, headphones, consoles and watches. Products come from a JSON API through a Redux Toolkit thunk, and the cart lives in a Redux slice saved to <code>localStorage</code>.
+
+![React](https://img.shields.io/badge/React-18-1a1b26?style=for-the-badge&logo=react&logoColor=7dcfff&labelColor=292e42) ![Redux](https://img.shields.io/badge/Redux-Toolkit-1a1b26?style=for-the-badge&logo=redux&logoColor=bb9af7&labelColor=292e42) ![React Router](https://img.shields.io/badge/React_Router-6-1a1b26?style=for-the-badge&logo=reactrouter&logoColor=f7768e&labelColor=292e42) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-1a1b26?style=for-the-badge&logo=tailwindcss&logoColor=7dcfff&labelColor=292e42)
+
+[**Live demo**](https://tech-trail.vercel.app/) &nbsp;·&nbsp; [**Features**](#features) &nbsp;·&nbsp; [**Getting started**](#getting-started) &nbsp;·&nbsp; [**Development**](#development)
 
 </div>
 
----
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
 
-## About
+<h3 align="center">Features</h3>
+<p align="center">A store front and a cart.</p>
 
-Tech Trail is a single-page e-commerce demo for gadgets (cameras, TVs, headphones, consoles, smart
-watches). Products are fetched from a remote JSON API with a Redux Toolkit async thunk, and the cart
-lives in a Redux slice that is saved to `localStorage`, so it survives a page reload. It was built
-to practise Redux Toolkit, React Router and Tailwind CSS together.
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top"><b>Hero slider</b><br><sub>Five full-width slides with a headline and a call to action.</sub></td>
+    <td width="33%" align="center" valign="top"><b>Products</b><br><sub>Cards with image, category, description and a price in dollars.</sub></td>
+    <td width="33%" align="center" valign="top"><b>Cart</b><br><sub>Quantities, line totals and a subtotal; the navbar counts the items.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Kept on reload</b><br><sub>The cart's slice is saved to <code>localStorage</code>.</sub></td>
+    <td align="center" valign="top"><b>Toasts</b><br><sub>A message for every cart action.</sub></td>
+    <td align="center" valign="top"><b>Loading and errors</b><br><sub>A status while products load, and a message if the API is down.</sub></td>
+  </tr>
+</table>
 
-## Features
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
 
-- **Hero slider** — five full-width slides with a headline, text and call-to-action, previous / next
-  buttons.
-- **Product grid** — cards with image, category, name, description, price (formatted as USD) and an
-  "Add to cart" button; loading and error status while products are fetched.
-- **Cart** — add, increase / decrease quantity, remove an item, clear the cart, per-line totals and a
-  subtotal; the navbar shows the number of items.
-- **Toasts** — `react-hot-toast` messages for every cart action.
-- **Persistence** — cart contents kept in `localStorage`.
-- **Routes** — `/` (slider + products), `/products`, `/products/:id`, `/cart` and a catch-all
-  not-found page.
+<h3 align="center">Getting started</h3>
+<p align="center">No environment variables needed.</p>
 
-## Tech stack
+> [!NOTE]
+> Products come from a hosted Glitch API that may no longer answer; the grid then says so. Checkout returns to the home page.
 
-| Layer | Technology |
-|---|---|
-| UI | React 18 (Create React App 5) |
-| State | Redux Toolkit 1.9 (`createSlice`, `createAsyncThunk`), React Redux |
-| Routing | React Router 6 |
-| Data | Axios, remote products API |
-| Styling | Tailwind CSS 3.3 |
-| Extras | `react-hot-toast`, `react-icons` |
-
-## Project structure
-
-```text
-src/
-├── App.js                        # layout and routes
-├── index.js                      # Redux Provider + BrowserRouter
-├── app/store.js                  # store; dispatches the product fetch on start
-├── features/products/
-│   ├── porductSlice.js           # products: fetch thunk, loading / error status
-│   └── cartSlice.js              # cart: add, decrease, remove, clear, subtotal, localStorage
-├── components/                   # Navbar, Footer, Slider, Slide, Card
-├── pages/                        # Home, Products, Cart, NotFound
-└── utilities/currencyFormatter.js
-build/                            # a committed production build
-```
-
-## Getting started
-
-**Prerequisites:** Node.js and npm.
-
-```bash
-git clone https://github.com/sami999khan999/tech_trail.git
-cd tech_trail
+```sh
+git clone https://github.com/sami999khan999/tech-trail.git
+cd tech-trail
 npm install
-npm start          # http://localhost:3000
+npm start            # http://localhost:3000
 ```
 
-| Script | What it does |
-|---|---|
-| `npm start` | development server |
-| `npm run build` | production build into `build/` |
-| `npm test` | Jest test runner (no tests are written yet) |
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
 
-No environment variables are needed: the products URL is set in
-`src/features/products/porductSlice.js`.
+<h3 align="center">Development</h3>
+<p align="center">The commands, and where things are.</p>
 
-## Status
+```sh
+npm start          # dev server
+npm run build      # production build into build/
+```
 
-Practice project. Products come from a hosted Glitch API that may no longer respond, in which case
-the grid shows "Something went wrong!". The slide buttons link to `/products/<category>`, which
-shows the full list (there is no category filter), and "Checkout" returns to the home page.
+```
+src/app/           the Redux store
+src/features/      the products and cart slices
+src/pages/         home, products, cart, not found
+src/components/    navbar, slider, product cards, cart items
+```
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
+
+<h3 align="center">Tech Trail</h3>
+<p align="center"><a href="#tech-trail">Back to top</a> &nbsp;·&nbsp; <a href="https://tech-trail.vercel.app/">Live demo</a></p>
+<p align="center"><sub>Made by <a href="https://github.com/sami999khan999">sami999khan999</a></sub></p>
